@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+--color-paper: #ffffff;
+--color-ink: #15181b;
+--color-ink-muted: #5b6268;
+--color-ink-faint: #8a9096;
+--color-rule: #e2e4e6;
+--color-rule-strong: #c7cbce;
+--color-accent: #bf1029;
+--color-accent-dark: #8f0c1f;
+--color-masthead: #0c0d0f;
+--color-surface-alt: #e0e0e0;
+--color-surface-dark: #16181b;
+
+/* Georgia editorial font */
+--font-editorial: Georgia, "Times New Roman", Times, serif;
+}
+
+@theme inline {
+--color-paper: var(--color-paper);
+--color-ink: var(--color-ink);
+--color-ink-muted: var(--color-ink-muted);
+--color-ink-faint: var(--color-ink-faint);
+--color-rule: var(--color-rule);
+--color-rule-strong: var(--color-rule-strong);
+--color-accent: var(--color-accent);
+--color-accent-dark: var(--color-accent-dark);
+--color-masthead: var(--color-masthead);
+--color-surface-alt: var(--color-surface-alt);
+--color-surface-dark: var(--color-surface-dark);
+
+--font-serif: Georgia, "Times New Roman", Times, serif;
+--font-sans: var(--font-sans);
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+background: var(--color-paper);
+color: var(--color-ink);
+}
+
+::selection {
+background: var(--color-accent);
+color: #fff;
+}
+
+.container-page {
+max-width: 1360px;
+margin-left: auto;
+margin-right: auto;
+padding-left: 1.25rem;
+padding-right: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+.container-page {
+padding-left: 2rem;
+padding-right: 2rem;
+}
+}
+
+.rule-top {
+border-top: 3px solid var(--color-accent);
+}
+
+.hairline {
+border-color: var(--color-rule);
+}
+
+/* Georgia serif font */
+.font-serif {
+font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+.font-sans {
+font-family: var(--font-sans), Helvetica, Arial, sans-serif;
+}
+
+.line-clamp-2 {
+display: -webkit-box;
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+
+.line-clamp-3 {
+display: -webkit-box;
+-webkit-line-clamp: 3;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+
+/* Editorial article body typography */
+.article-body {
+font-family: Georgia, "Times New Roman", Times, serif;
+font-size: 1.125rem;
+line-height: 1.75;
+color: var(--color-ink);
+}
+
+.article-body p {
+margin-bottom: 1.4em;
+}
+
+.article-body h2 {
+font-family: Georgia, "Times New Roman", Times, serif;
+font-size: 1.5rem;
+font-weight: 600;
+margin-top: 1.8em;
+margin-bottom: 0.7em;
+line-height: 1.3;
+}
+
+.article-body h3 {
+font-family: Georgia, "Times New Roman", Times, serif;
+font-size: 1.25rem;
+font-weight: 600;
+margin-top: 1.6em;
+margin-bottom: 0.6em;
+}
+
+.article-body a {
+color: var(--color-accent-dark);
+text-decoration: underline;
+text-underline-offset: 2px;
+}
+
+.article-body blockquote {
+border-left: 3px solid var(--color-accent);
+padding-left: 1.25rem;
+margin: 1.75em 0;
+font-style: italic;
+color: var(--color-ink-muted);
+}
+
+.article-body ul,
+.article-body ol {
+margin: 1.2em 0 1.4em 1.4em;
+}
+
+.article-body ul {
+list-style: disc;
+}
+
+.article-body ol {
+list-style: decimal;
+}
+
+.article-body li {
+margin-bottom: 0.5em;
+}
+
+.article-body img {
+width: 100%;
+height: auto;
+margin: 1.75em 0;
+}
