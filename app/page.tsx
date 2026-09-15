@@ -40,15 +40,21 @@ export default function HomePage() {
   const featureCategories = byCount.slice(0, 2);
   const columnCategories = byCount.slice(2);
 
-  const featureSections = featureCategories.map((cat) => ({
-    category: cat,
-    articles: take(getArticlesByCategory(cat), 4),
-  }));
+  const featureSections = featureCategories
+    .map((cat) => ({
+      category: cat,
+      articles: take(getArticlesByCategory(cat), 4),
+    }))
+    .filter((section) => section.articles.length > 0);
 
   const columnSections = columnCategories.map((cat) => ({
     category: cat,
     articles: take(getArticlesByCategory(cat), 4),
   }));
+
+  const columnsToShow = columnSections.filter(
+    (section) => section.articles.length > 0
+  );
 
   const latest = take(allArticles, 6);
 
@@ -63,9 +69,13 @@ export default function HomePage() {
   return (
     <>
       <Hero lead={lead} supporting={supporting} trending={trending} moreArticles={moreArticles} />
-      {/* <ArticleGrid title="More Top Stories" articles={moreTopStories} columns={4} /> */}
-      <FeaturedSpotlight title="More Top Stories" articles={moreTopStories} />
-      <LatestNewsList articles={latest} />
+      {moreTopStories.length > 0 && (
+        <ArticleGrid title="More Top Stories" articles={moreTopStories} columns={4} />
+      )}
+      {moreTopStories.length > 0 && (
+        <FeaturedSpotlight title="Featured Spotlight" articles={moreTopStories} />
+      )}
+      {latest.length > 0 && <LatestNewsList articles={latest} />}
       {featureSections.map((section) => (
         <CategoryFeature
           key={section.category}
@@ -73,7 +83,7 @@ export default function HomePage() {
           articles={section.articles}
         />
       ))}
-      <CategoryColumnsRow columns={columnSections} />
+      {columnsToShow.length > 0 && <CategoryColumnsRow columns={columnsToShow} />}
     </>
   );
 }

@@ -12,7 +12,7 @@ export default function FeaturedSpotlight({
   title = "More Top Stories",
   articles,
 }: FeaturedSpotlightProps) {
-  const [featured, ...rest] = articles;
+  const [featured, secondary, ...rest] = articles;
   const strip = rest.slice(0, 5);
 
   if (!featured) return null;
@@ -47,20 +47,55 @@ export default function FeaturedSpotlight({
             </div>
           </Link>
 
-          <Link href={articleHref(featured)} className="group block lg:col-span-4 lg:pt-1">
-            <span className="font-sans text-[11px] font-semibold uppercase tracking-wide text-accent">
-              {featured.category}
-            </span>
-            <h3 className="mt-2 font-serif text-[24px] leading-[1.2] font-semibold text-white group-hover:text-white/80 transition-colors">
-              {featured.title}
-            </h3>
-            <p className="mt-3 font-sans text-[14px] leading-relaxed text-white/60 line-clamp-3">
-              {featured.excerpt}
-            </p>
-            <span className="mt-3 block font-sans text-[11px] font-semibold uppercase tracking-wide text-white/40">
-              {formatDateRelative(featured.date)}
-            </span>
-          </Link>
+          <div className="lg:col-span-4 lg:pt-1 flex flex-col">
+            <Link href={articleHref(featured)} className="group block">
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-wide text-accent">
+                {featured.category}
+              </span>
+              <h3 className="mt-2 font-serif text-[24px] leading-[1.2] font-semibold text-white group-hover:text-white/80 transition-colors">
+                {featured.title}
+              </h3>
+              <p className="mt-3 font-sans text-[14px] leading-relaxed text-white/60 line-clamp-3">
+                {featured.excerpt}
+              </p>
+              <span className="mt-3 block font-sans text-[11px] font-semibold uppercase tracking-wide text-white/40">
+                {formatDateRelative(featured.date)}
+              </span>
+            </Link>
+
+            {secondary && (
+              <Link
+                href={articleHref(secondary)}
+                className="group gap-4 mt-6 pt-6 border-t border-white/10"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="relative w-24 aspect-[4/3] shrink-0 overflow-hidden bg-black/40">
+                    <SafeImage
+                      src={secondary.image}
+                      alt={secondary.title}
+                      category={secondary.category}
+                      sizes="100px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                    />
+                  </div>
+                  <div className="flex flex-col justify-center min-w-0">
+                    <span className="font-sans text-[10.5px] font-semibold uppercase tracking-wide text-accent">
+                      {secondary.category}
+                    </span>
+                    <h4 className="mt-1 font-serif text-[14.5px] leading-snug font-semibold text-white group-hover:text-white/80 transition-colors line-clamp-3">
+                      {secondary.title}
+                    </h4>
+                  </div>
+                </div>
+                <p className="mt-3 font-sans text-[14px] leading-relaxed text-white/60 line-clamp-3">
+                  {secondary.excerpt}
+                </p>
+                <span className="mt-3 block font-sans text-[11px] font-semibold uppercase tracking-wide text-white/40">
+                  {formatDateRelative(secondary.date)}
+                </span>
+              </Link>
+            )}
+          </div>
         </div>
 
         {strip.length > 0 && (

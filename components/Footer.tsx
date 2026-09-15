@@ -29,14 +29,11 @@ const links = [
   { label: "Principles & Practices", href: "/" },
   { label: "Branded Content", href: "/" },
   { label: "Contact us", href: "/" },
-  { label: "RSS", href: "/" },
   { label: "Newsletters", href: "/#newsletter" },
   { label: "Notifications", href: "/" },
   { label: "Smart home", href: "/" },
   { label: "Advertisers Election Registry", href: "/" },
 ];
-
-const licensingLink = { label: "The Meridian Licensing Requests", href: "/" };
 
 const legalLinks = [
   { label: "Privacy Policy", href: "/" },
@@ -79,12 +76,6 @@ export default function Footer({ categories }: FooterProps) {
                 {l.label}
               </Link>
             ))}
-          </div>
-
-          <div className="mb-6 font-sans text-[14px] font-semibold text-ink">
-            <Link href={licensingLink.href} className="hover:text-accent transition-colors">
-              {licensingLink.label}
-            </Link>
           </div>
 
           <div className="mb-6 flex flex-wrap gap-x-6 gap-y-2 font-sans text-[13px] font-medium text-ink-muted">

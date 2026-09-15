@@ -41,8 +41,8 @@ export default async function CategoryPage({ params }: PageProps) {
 
   const [lead, ...rest] = articles;
   const secondary = rest.slice(0, 3);
-  const listArticles = rest.slice(2, 9);
-  const sidebarTrending = rest.slice(9, 14).length > 0 ? rest.slice(9, 14) : rest.slice(2, 7);
+  const listArticles = rest.slice(3, 10);
+  const sidebarTrending = rest.slice(10, 15).length > 0 ? rest.slice(10, 15) : rest.slice(2, 7);
   const leadAuthor = getAuthorById(lead.authorId);
 
   return (
